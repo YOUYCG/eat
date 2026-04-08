@@ -71,6 +71,47 @@ ehthumbs.db
 Desktop.ini
 $RECYCLE.BIN/
 
+# Python
+__pycache__/
+*.pyc
+
+# Zip archives
+*.zip
+
+# Backend uploads (user content)
+eat-project/eat-backend/uploads/
+
 # Test files
 test-*.js
 *-test.js
+
+# Temporary debug/fix scripts
+*-fix.js
+*-fix*.js
+temp-*.js
+direct-update.js
+permanent-fix*.js
+urgent-fix.js
+unlock-account.js
+update-password.js
+restart.js
+reset-all-passwords.js
+deduplicate-recipes.bat
+check-db-instance.js
+checkDb.js
+checkDb2.js
+list-users.js
+fix-dependencies.js
+
+# Build dist
+eat-project/eat-frontend/dist/
+eat-project/eat-frontend/dist .zip
+eat-project/eat-frontend/frontend-dist.zip
+eat-project/eat-backend/eat-backend.zip
+eat-project/eat-frontend/eat-frontend.zip
+
+# Temporary HTML check files
+eat-project/check-*.html
+
+# Package lock (root level)
+package-lock.json
