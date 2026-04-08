@@ -1,0 +1,6 @@
+@echo off
+echo 正在运行食谱去重脚本...
+node "%~dp0\remove_duplicate_recipes.js"
+echo.
+echo 按任意键退出...
+pause > nul 

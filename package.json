@@ -1,0 +1,33 @@
+{
+  "name": "eat-project",
+  "version": "1.0.0",
+  "description": "吃啥好呢 - 美食推荐网站",
+  "author": "吃啥好呢项目团队",
+  "license": "MIT",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/eat-project.git"
+  },
+  "scripts": {
+    "install:all": "npm run install:backend && npm run install:frontend",
+    "install:backend": "cd eat-project/eat-backend && npm install",
+    "install:frontend": "cd eat-project/eat-frontend && npm install",
+    "start": "concurrently \"npm run start:backend\" \"npm run start:frontend\"",
+    "start:backend": "cd eat-project/eat-backend && npm run dev",
+    "start:frontend": "cd eat-project/eat-frontend && npm run serve",
+    "build": "cd eat-project/eat-frontend && npm run build",
+    "seed": "cd eat-project/eat-backend && npm run seed",
+    "seed:clear": "cd eat-project/eat-backend && npm run seed:clear",
+    "clean": "rimraf node_modules && cd eat-project/eat-backend && npm run clean && cd ../eat-frontend && npm run clean"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4",
+    "qrcodejs": "^1.0.0",
+    "vue-lazyload": "^3.0.0"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "rimraf": "^5.0.5"
+  }
+}

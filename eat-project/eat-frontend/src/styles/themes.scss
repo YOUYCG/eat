@@ -1,0 +1,125 @@
+// 主题变量
+:root {
+  // 浅色主题（默认）
+  --color-bg-primary: #{$background-white};
+  --color-bg-secondary: #{$background-light};
+  --color-bg-tertiary: #f0f0f0;
+  
+  --color-text-primary: #{$text-primary};
+  --color-text-secondary: #{$text-secondary};
+  --color-text-tertiary: #{$text-tertiary};
+  
+  --color-border: #{$border-color};
+  --color-border-light: #f0f0f0;
+  
+  --color-shadow: rgba(0, 0, 0, 0.1);
+  --color-shadow-dark: rgba(0, 0, 0, 0.15);
+  
+  --color-card-bg: #{$background-white};
+  --color-input-bg: #{$background-white};
+  
+  --color-primary: #{$primary-color};
+  --color-primary-light: #{$primary-light};
+  --color-primary-dark: #{$primary-dark};
+  
+  --color-success: #{$success-color};
+  --color-warning: #{$warning-color};
+  --color-error: #{$error-color};
+  --color-info: #{$info-color};
+  
+  // 过渡动画
+  --transition-theme: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+// 深色主题
+[data-theme="dark"] {
+  --color-bg-primary: #1a1a1a;
+  --color-bg-secondary: #2a2a2a;
+  --color-bg-tertiary: #333333;
+  
+  --color-text-primary: #f0f0f0;
+  --color-text-secondary: #cccccc;
+  --color-text-tertiary: #999999;
+  
+  --color-border: #444444;
+  --color-border-light: #333333;
+  
+  --color-shadow: rgba(0, 0, 0, 0.3);
+  --color-shadow-dark: rgba(0, 0, 0, 0.5);
+  
+  --color-card-bg: #2a2a2a;
+  --color-input-bg: #333333;
+  
+  --color-primary: #{$primary-color};
+  --color-primary-light: #{$primary-light};
+  --color-primary-dark: #{$primary-dark};
+  
+  --color-success: #{$success-color};
+  --color-warning: #{$warning-color};
+  --color-error: #{$error-color};
+  --color-info: #{$info-color};
+}
+
+// 通用主题类
+.theme-bg-primary {
+  background-color: var(--color-bg-primary);
+  transition: var(--transition-theme);
+}
+
+.theme-bg-secondary {
+  background-color: var(--color-bg-secondary);
+  transition: var(--transition-theme);
+}
+
+.theme-bg-tertiary {
+  background-color: var(--color-bg-tertiary);
+  transition: var(--transition-theme);
+}
+
+.theme-text-primary {
+  color: var(--color-text-primary);
+  transition: var(--transition-theme);
+}
+
+.theme-text-secondary {
+  color: var(--color-text-secondary);
+  transition: var(--transition-theme);
+}
+
+.theme-text-tertiary {
+  color: var(--color-text-tertiary);
+  transition: var(--transition-theme);
+}
+
+.theme-border {
+  border-color: var(--color-border);
+  transition: var(--transition-theme);
+}
+
+.theme-card {
+  background-color: var(--color-card-bg);
+  color: var(--color-text-primary);
+  border-color: var(--color-border);
+  box-shadow: 0 4px 12px var(--color-shadow);
+  transition: var(--transition-theme);
+}
+
+.theme-input {
+  background-color: var(--color-input-bg);
+  color: var(--color-text-primary);
+  border-color: var(--color-border);
+  transition: var(--transition-theme);
+  
+  &:focus {
+    border-color: var(--color-primary);
+  }
+  
+  &::placeholder {
+    color: var(--color-text-tertiary);
+  }
+}
+
+// 主题过渡动画
+.theme-transition {
+  transition: var(--transition-theme);
+}

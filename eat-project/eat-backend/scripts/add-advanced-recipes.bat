@@ -1,0 +1,6 @@
+@echo off
+echo 正在运行添加高难度食谱脚本...
+node "%~dp0\add_advanced_recipes.js"
+echo.
+echo 按任意键退出...
+pause > nul 

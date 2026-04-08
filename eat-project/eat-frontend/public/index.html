@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <!-- 使用logo.png作为主要图标 -->
+    <link rel="icon" type="image/png" href="<%= BASE_URL %>logo.png">
+    <!-- 备用图标 -->
+    <link rel="icon" href="<%= BASE_URL %>logo.png">
+    <!-- 标准favicon作为后备 -->
+    <link rel="shortcut icon" href="<%= BASE_URL %>favicon.ico">
+    <!-- iOS设备的图标 -->
+    <link rel="apple-touch-icon" href="<%= BASE_URL %>logo.png">
+    <!-- Windows磁贴图标 -->
+    <meta name="msapplication-TileImage" content="<%= BASE_URL %>logo.png">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <title><%= htmlWebpackPlugin.options.title %></title>
+    <!-- QRCode库 -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  </head>
+  <body>
+    <noscript>
+      <strong>We're sorry but <%= htmlWebpackPlugin.options.title %> doesn't work properly without JavaScript enabled. Please enable it to continue.</strong>
+    </noscript>
+    <div id="app"></div>
+    <!-- built files will be auto injected -->
+  </body>
+</html>

@@ -1,0 +1,17 @@
+// 懒加载图片样式
+.lazy-image-loading {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background-color: #f5f5f5;
+}
+
+.lazy-image-loaded {
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+.lazy-image-error {
+  opacity: 1;
+  filter: grayscale(100%);
+  background-color: #f8f8f8;
+}

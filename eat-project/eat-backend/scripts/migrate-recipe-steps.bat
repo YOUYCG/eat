@@ -1,0 +1,6 @@
+@echo off
+echo 正在运行食谱步骤格式迁移脚本...
+node "%~dp0\migrate_recipe_steps.js"
+echo.
+echo 按任意键退出...
+pause > nul 

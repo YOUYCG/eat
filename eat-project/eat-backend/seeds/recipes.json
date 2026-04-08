@@ -1,0 +1,301 @@
+[
+  {
+    "name": "番茄炒蛋",
+    "description": "经典家常菜，酸甜可口，营养丰富，制作简单快捷。",
+    "ingredients": [
+      {
+        "name": "番茄",
+        "amount": "2个"
+      },
+      {
+        "name": "鸡蛋",
+        "amount": "3个"
+      },
+      {
+        "name": "葱",
+        "amount": "1根"
+      },
+      {
+        "name": "盐",
+        "amount": "适量"
+      },
+      {
+        "name": "糖",
+        "amount": "1小勺"
+      },
+      {
+        "name": "食用油",
+        "amount": "2大勺"
+      }
+    ],
+    "steps": [
+      "将番茄洗净，切成小块",
+      "鸡蛋打散，加入少许盐搅拌均匀",
+      "热锅倒油，油热后倒入蛋液，炒至金黄色盛出",
+      "锅中留少许底油，放入番茄翻炒至软烂出汁",
+      "加入适量盐和糖调味",
+      "倒入炒好的鸡蛋，翻炒均匀即可出锅"
+    ],
+    "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+    "cookingTime": 15,
+    "difficulty": "轻松上手",
+    "categories": ["素菜"],
+    "tastes": ["酸", "甜", "鲜"],
+    "ratings": [],
+    "averageRating": 0
+  },
+  {
+    "name": "红烧肉",
+    "description": "经典中式肉菜，肥而不腻，口感软糯，香气四溢。",
+    "ingredients": [
+      {
+        "name": "五花肉",
+        "amount": "500克"
+      },
+      {
+        "name": "姜",
+        "amount": "3片"
+      },
+      {
+        "name": "蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "八角",
+        "amount": "2个"
+      },
+      {
+        "name": "桂皮",
+        "amount": "1小块"
+      },
+      {
+        "name": "酱油",
+        "amount": "3大勺"
+      },
+      {
+        "name": "料酒",
+        "amount": "2大勺"
+      },
+      {
+        "name": "冰糖",
+        "amount": "30克"
+      }
+    ],
+    "steps": [
+      "五花肉切成2厘米见方的块",
+      "锅中加冷水，放入肉块，大火煮开，撇去浮沫",
+      "肉块捞出，用清水冲洗干净",
+      "锅中放油，油热后放入冰糖，小火炒至融化呈棕色",
+      "放入肉块翻炒至上色",
+      "加入姜片、蒜瓣、八角、桂皮",
+      "倒入酱油、料酒，加水没过肉块",
+      "大火烧开后转小火，盖上锅盖焖煮40分钟",
+      "开盖后转大火收汁，汤汁浓稠时关火"
+    ],
+    "image": "https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+    "cookingTime": 60,
+    "difficulty": "得心应手",
+    "categories": ["荤菜"],
+    "tastes": ["咸", "甜", "醇厚"],
+    "ratings": [],
+    "averageRating": 0
+  },
+  {
+    "name": "清蒸鲈鱼",
+    "description": "鲜美可口的海鲜料理，保留了鱼肉的原汁原味，肉质鲜嫩。",
+    "ingredients": [
+      {
+        "name": "鲈鱼",
+        "amount": "1条(约500克)"
+      },
+      {
+        "name": "姜",
+        "amount": "30克"
+      },
+      {
+        "name": "葱",
+        "amount": "2根"
+      },
+      {
+        "name": "蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "料酒",
+        "amount": "1大勺"
+      },
+      {
+        "name": "生抽",
+        "amount": "2大勺"
+      },
+      {
+        "name": "盐",
+        "amount": "适量"
+      },
+      {
+        "name": "食用油",
+        "amount": "2大勺"
+      }
+    ],
+    "steps": [
+      "鲈鱼处理干净，在两面各划三刀",
+      "鱼身抹上少许盐和料酒腌制10分钟",
+      "姜切丝，葱切段，一半铺在盘底，一半备用",
+      "将鱼放在铺有姜葱的盘中",
+      "锅中加水，水开后放入鱼盘，大火蒸8-10分钟",
+      "取出鱼盘，倒掉盘中的水",
+      "锅中热油，放入剩余姜丝煸炒出香味",
+      "加入生抽，淋在鱼身上",
+      "撒上葱段即可"
+    ],
+    "image": "https://images.unsplash.com/photo-1511176118506-c2a0454940b4?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+    "cookingTime": 25,
+    "difficulty": "小试牛刀",
+    "categories": ["水产"],
+    "tastes": ["鲜", "咸"],
+    "ratings": [],
+    "averageRating": 0
+  },
+  {
+    "name": "香菇青菜",
+    "description": "清淡爽口的素菜，营养丰富，适合搭配油腻的荤菜。",
+    "ingredients": [
+      {
+        "name": "青菜",
+        "amount": "300克"
+      },
+      {
+        "name": "香菇",
+        "amount": "6朵"
+      },
+      {
+        "name": "蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "盐",
+        "amount": "适量"
+      },
+      {
+        "name": "食用油",
+        "amount": "1大勺"
+      }
+    ],
+    "steps": [
+      "青菜洗净，切成段",
+      "香菇洗净，切片",
+      "蒜切末",
+      "锅中加油，油热后放入蒜末煸炒出香味",
+      "放入香菇翻炒1分钟",
+      "加入青菜翻炒至变软",
+      "加盐调味，翻炒均匀即可"
+    ],
+    "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+    "cookingTime": 10,
+    "difficulty": "轻松上手",
+    "categories": ["素菜"],
+    "tastes": ["鲜"],
+    "ratings": [],
+    "averageRating": 0
+  },
+  {
+    "name": "蛋炒饭",
+    "description": "简单美味的主食，利用剩米饭制作，香气扑鼻，营养均衡。",
+    "ingredients": [
+      {
+        "name": "剩米饭",
+        "amount": "2碗"
+      },
+      {
+        "name": "鸡蛋",
+        "amount": "2个"
+      },
+      {
+        "name": "胡萝卜",
+        "amount": "1/2根"
+      },
+      {
+        "name": "青豆",
+        "amount": "50克"
+      },
+      {
+        "name": "火腿",
+        "amount": "2片"
+      },
+      {
+        "name": "葱",
+        "amount": "2根"
+      },
+      {
+        "name": "盐",
+        "amount": "适量"
+      },
+      {
+        "name": "食用油",
+        "amount": "2大勺"
+      }
+    ],
+    "steps": [
+      "剩米饭提前用手抓散",
+      "胡萝卜切丁，火腿切丁，葱切末",
+      "鸡蛋打散，加少许盐搅拌均匀",
+      "锅中加油，油热后倒入蛋液，炒散",
+      "放入胡萝卜丁、青豆、火腿丁翻炒",
+      "倒入米饭，用铲子不断翻炒，使米饭粒粒分明",
+      "加入适量盐调味",
+      "最后撒上葱花，翻炒均匀即可"
+    ],
+    "image": "https://images.unsplash.com/photo-1512058564366-18510be2db19?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+    "cookingTime": 15,
+    "difficulty": "轻松上手",
+    "categories": ["主食"],
+    "tastes": ["咸", "鲜香"],
+    "ratings": [],
+    "averageRating": 0
+  },
+  {
+    "name": "芒果布丁",
+    "description": "清爽甜美的甜品，口感细腻，芒果香气浓郁，适合夏季享用。",
+    "ingredients": [
+      {
+        "name": "芒果",
+        "amount": "2个"
+      },
+      {
+        "name": "牛奶",
+        "amount": "200毫升"
+      },
+      {
+        "name": "淡奶油",
+        "amount": "100毫升"
+      },
+      {
+        "name": "吉利丁片",
+        "amount": "10克"
+      },
+      {
+        "name": "细砂糖",
+        "amount": "30克"
+      }
+    ],
+    "steps": [
+      "吉利丁片用冷水泡软",
+      "芒果去皮去核，切成小块",
+      "一半芒果块用搅拌机打成芒果泥",
+      "牛奶加热至温热，加入细砂糖搅拌至融化",
+      "加入泡软的吉利丁片，搅拌至完全融化",
+      "倒入芒果泥，搅拌均匀",
+      "淡奶油打发至六分发",
+      "将打发的淡奶油和芒果牛奶混合物轻轻拌匀",
+      "倒入模具，放入冰箱冷藏3小时以上",
+      "取出后表面装饰剩余的芒果块即可"
+    ],
+    "image": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+    "cookingTime": 30,
+    "difficulty": "小试牛刀",
+    "categories": ["甜品"],
+    "tastes": ["甜", "鲜"],
+    "ratings": [],
+    "averageRating": 0
+  }
+]

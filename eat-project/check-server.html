@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>检查后端服务器状态</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .container {
+            background-color: #f5f5f5;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        button {
+            background-color: #4CAF50;
+            border: none;
+            color: white;
+            padding: 10px 15px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            margin: 4px 2px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        pre {
+            background-color: #f0f0f0;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+        .success {
+            color: green;
+        }
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <h1>检查后端服务器状态</h1>
+    
+    <div class="container">
+        <h2>测试API连接</h2>
+        <button onclick="testApiConnection()">测试API连接</button>
+        <div id="api-result"></div>
+    </div>
+    
+    <div class="container">
+        <h2>获取用户信息</h2>
+        <p>这将使用localStorage中的token尝试获取用户信息</p>
+        <button onclick="getUserProfile()">获取用户信息</button>
+        <pre id="user-profile"></pre>
+    </div>
+    
+    <div class="container">
+        <h2>测试管理员API</h2>
+        <p>这将测试管理员API是否可以访问</p>
+        <button onclick="testAdminApi()">测试管理员API</button>
+        <pre id="admin-api-result"></pre>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+        
+        async function testApiConnection() {
+            const resultElement = document.getElementById('api-result');
+            resultElement.innerHTML = '<p>正在测试API连接...</p>';
+            
+            try {
+                const response = await fetch(`${API_URL}/test`);
+                const data = await response.json();
+                
+                resultElement.innerHTML = `
+                    <p class="success">API连接成功!</p>
+                    <pre>${JSON.stringify(data, null, 2)}</pre>
+                `;
+            } catch (error) {
+                resultElement.innerHTML = `
+                    <p class="error">API连接失败!</p>
+                    <p>错误信息: ${error.message}</p>
+                    <p>请确保后端服务器正在运行，并且可以访问 ${API_URL}</p>
+                `;
+            }
+        }
+        
+        async function getUserProfile() {
+            const resultElement = document.getElementById('user-profile');
+            resultElement.textContent = '正在获取用户信息...';
+            
+            const token = localStorage.getItem('token');
+            
+            if (!token) {
+                resultElement.textContent = '没有找到token，请先登录';
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_URL}/users/profile`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP错误 ${response.status}: ${response.statusText}`);
+                }
+                
+                const data = await response.json();
+                resultElement.textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                resultElement.textContent = `获取用户信息失败: ${error.message}`;
+            }
+        }
+        
+        async function testAdminApi() {
+            const resultElement = document.getElementById('admin-api-result');
+            resultElement.textContent = '正在测试管理员API...';
+            
+            const token = localStorage.getItem('token');
+            
+            if (!token) {
+                resultElement.textContent = '没有找到token，请先登录';
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_URL}/admin/auth-test`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP错误 ${response.status}: ${response.statusText}`);
+                }
+                
+                const data = await response.json();
+                resultElement.textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                resultElement.textContent = `测试管理员API失败: ${error.message}`;
+            }
+        }
+    </script>
+</body>
+</html>

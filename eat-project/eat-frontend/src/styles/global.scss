@@ -1,0 +1,667 @@
+@import './variables.scss';
+@import './animations.scss';
+@import './mixins.scss';
+@import './lazyload.scss';
+
+// 重置样式
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: $font-family;
+  font-size: $font-size-md;
+  line-height: $line-height-normal;
+  color: $text-primary;
+  background-color: $background-light;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// 排版
+h1, h2, h3, h4, h5, h6 {
+  margin-bottom: $spacing-md;
+  font-weight: 600;
+  line-height: $line-height-tight;
+  color: $text-primary;
+}
+
+h1 {
+  font-size: $font-size-xxxl;
+}
+
+h2 {
+  font-size: $font-size-xxl;
+}
+
+h3 {
+  font-size: $font-size-xl;
+}
+
+h4 {
+  font-size: $font-size-lg;
+}
+
+h5 {
+  font-size: $font-size-md;
+}
+
+h6 {
+  font-size: $font-size-sm;
+}
+
+p {
+  margin-bottom: $spacing-md;
+}
+
+a {
+  color: $primary-color;
+  text-decoration: none;
+  transition: color $transition-fast;
+  
+  &:hover {
+    color: $primary-light;
+  }
+}
+
+// 布局
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 $spacing-md;
+}
+
+.section {
+  margin: $spacing-xl 0;
+}
+
+// 卡片
+.card {
+  background-color: var(--color-background-soft);
+  border-radius: $radius-md;
+  box-shadow: $shadow-sm;
+  overflow: hidden;
+  transition: transform $transition-normal, box-shadow $transition-normal;
+  
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: $shadow-md;
+  }
+}
+
+.card-header {
+  padding: $spacing-md;
+  border-bottom: 1px solid $border-color;
+}
+
+.card-body {
+  padding: $spacing-md;
+}
+
+.card-footer {
+  padding: $spacing-md;
+  border-top: 1px solid $border-color;
+}
+
+// 按钮
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-sm $spacing-lg;
+  border-radius: $radius-md;
+  font-size: $font-size-md;
+  font-weight: 500;
+  text-align: center;
+  cursor: pointer;
+  transition: all $transition-fast;
+  border: none;
+  outline: none;
+  position: relative;
+  overflow: hidden;
+  
+  &:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+  
+  // 波纹效果
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.5);
+    opacity: 0;
+    border-radius: 100%;
+    transform: scale(1, 1) translate(-50%, -50%);
+    transform-origin: 50% 50%;
+  }
+  
+  &:focus:not(:active)::after {
+    animation: ripple 0.6s ease-out;
+  }
+}
+
+.btn-primary {
+  background: $primary-gradient;
+  color: white;
+  box-shadow: $shadow-primary;
+  
+  &:hover:not(:disabled) {
+    background: linear-gradient(135deg, lighten($primary-color, 3%) 0%, lighten($primary-light, 3%) 100%);
+    box-shadow: 0 6px 16px rgba(255, 107, 107, 0.35);
+  }
+  
+  &:active:not(:disabled) {
+    background: linear-gradient(135deg, darken($primary-color, 3%) 0%, darken($primary-light, 3%) 100%);
+  }
+}
+
+.btn-outline {
+  background: transparent;
+  color: $primary-color;
+  border: 1px solid $primary-color;
+  
+  &:hover:not(:disabled) {
+    background-color: rgba($primary-color, 0.1);
+  }
+  
+  &:active:not(:disabled) {
+    background-color: rgba($primary-color, 0.2);
+  }
+}
+
+.btn-text {
+  background: transparent;
+  color: $primary-color;
+  padding: $spacing-xs $spacing-sm;
+  
+  &:hover:not(:disabled) {
+    background-color: rgba($primary-color, 0.1);
+  }
+}
+
+.btn-icon {
+  margin-right: $spacing-xs;
+}
+
+// 表单元素
+.form-group {
+  margin-bottom: $spacing-md;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: $spacing-xs;
+  font-weight: 500;
+  color: $text-secondary;
+}
+
+.form-control {
+  width: 100%;
+  padding: $spacing-sm $spacing-md;
+  border: 1px solid $border-color;
+  border-radius: $radius-md;
+  font-size: $font-size-md;
+  transition: all $transition-fast;
+  
+  &:focus {
+    outline: none;
+    border-color: $primary-color;
+    box-shadow: 0 0 0 3px rgba($primary-color, 0.2);
+  }
+}
+
+// 辅助类
+.text-center {
+  text-align: center;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.text-primary {
+  color: $primary-color;
+}
+
+.text-success {
+  color: $success-color;
+}
+
+.text-warning {
+  color: $warning-color;
+}
+
+.text-error {
+  color: $error-color;
+}
+
+.text-info {
+  color: $info-color;
+}
+
+.bg-primary {
+  background-color: $primary-color;
+}
+
+.bg-success {
+  background-color: $success-color;
+}
+
+.bg-warning {
+  background-color: $warning-color;
+}
+
+.bg-error {
+  background-color: $error-color;
+}
+
+.bg-info {
+  background-color: $info-color;
+}
+
+.d-flex {
+  display: flex;
+}
+
+.flex-column {
+  flex-direction: column;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.align-center {
+  align-items: center;
+}
+
+.flex-wrap {
+  flex-wrap: wrap;
+}
+
+.gap-xs {
+  gap: $spacing-xs;
+}
+
+.gap-sm {
+  gap: $spacing-sm;
+}
+
+.gap-md {
+  gap: $spacing-md;
+}
+
+.gap-lg {
+  gap: $spacing-lg;
+}
+
+.m-0 {
+  margin: 0;
+}
+
+.mt-xs {
+  margin-top: $spacing-xs;
+}
+
+.mt-sm {
+  margin-top: $spacing-sm;
+}
+
+.mt-md {
+  margin-top: $spacing-md;
+}
+
+.mt-lg {
+  margin-top: $spacing-lg;
+}
+
+.mb-xs {
+  margin-bottom: $spacing-xs;
+}
+
+.mb-sm {
+  margin-bottom: $spacing-sm;
+}
+
+.mb-md {
+  margin-bottom: $spacing-md;
+}
+
+.mb-lg {
+  margin-bottom: $spacing-lg;
+}
+
+// 响应式隐藏类
+.hide-xs {
+  @include respond-to(xs) {
+    display: none !important;
+  }
+}
+
+.hide-sm {
+  @include respond-to(sm) {
+    display: none !important;
+  }
+}
+
+.hide-md {
+  @include respond-to(md) {
+    display: none !important;
+  }
+}
+
+.hide-lg {
+  @include respond-to(lg) {
+    display: none !important;
+  }
+}
+
+// 仅在特定屏幕尺寸显示
+.show-xs-only {
+  display: none !important;
+  
+  @include respond-to(xs) {
+    display: block !important;
+  }
+}
+
+.show-sm-only {
+  display: none !important;
+  
+  @include respond-to(sm) {
+    display: block !important;
+  }
+  
+  @include respond-to(xs) {
+    display: none !important;
+  }
+}
+
+.show-md-only {
+  display: none !important;
+  
+  @include respond-to(md) {
+    display: block !important;
+  }
+  
+  @include respond-to(sm) {
+    display: none !important;
+  }
+}
+
+// 响应式间距调整
+@include respond-to(md) {
+  .container {
+    padding: 0 $spacing-sm;
+  }
+  
+  .section {
+    margin: $spacing-lg 0;
+  }
+  
+  .card-header,
+  .card-body,
+  .card-footer {
+    padding: $spacing-sm;
+  }
+  
+  h1 {
+    font-size: $font-size-xxl;
+  }
+  
+  h2 {
+    font-size: $font-size-xl;
+  }
+  
+  h3 {
+    font-size: $font-size-lg;
+  }
+}
+
+@include respond-to(sm) {
+  .container {
+    padding: 0 $spacing-xs;
+  }
+  
+  .section {
+    margin: $spacing-md 0;
+  }
+  
+  h1 {
+    font-size: $font-size-xl;
+  }
+  
+  h2 {
+    font-size: $font-size-lg;
+  }
+  
+  h3 {
+    font-size: $font-size-md;
+  }
+  
+  p {
+    margin-bottom: $spacing-sm;
+  }
+  
+  .btn {
+    padding: $spacing-xs $spacing-md;
+  }
+}
+
+// 响应式触摸优化
+@include respond-to(sm) {
+  // 增大触摸目标
+  .btn, 
+  .form-control,
+  a {
+    min-height: 44px;
+  }
+  
+  // 增加表单元素间距
+  .form-group {
+    margin-bottom: $spacing-lg;
+  }
+  
+  // 增大点击区域
+  input[type="checkbox"],
+  input[type="radio"] {
+    transform: scale(1.2);
+  }
+}
+
+// 自定义滚动条
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #aaa;
+}
+
+// 元素焦点样式
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid $primary-color;
+  outline-offset: 2px;
+}
+
+// 元素选择样式
+::selection {
+  background-color: rgba($primary-color, 0.2);
+  color: $primary-dark;
+}
+
+/* 适配深色模式的标签样式 */
+.tag-button, 
+.filter-tag, 
+.preference-tag {
+  background-color: var(--el-bg-color);
+  color: var(--el-text-color-primary);
+  border: 1px solid var(--el-border-color);
+  border-radius: 50px;
+  padding: 6px 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.tag-button:hover, 
+.filter-tag:hover, 
+.preference-tag:hover {
+  background-color: var(--el-color-primary-light-9);
+  border-color: var(--el-color-primary-light-5);
+  color: var(--el-color-primary);
+  transform: translateY(-2px);
+}
+
+.tag-button.active, 
+.filter-tag.active, 
+.preference-tag.active {
+  background-color: #ff6b6b;
+  color: white;
+  border-color: #ff6b6b;
+  box-shadow: 0 2px 6px rgba(255, 107, 107, 0.2);
+}
+
+html.dark {
+  .tag-button, 
+  .filter-tag, 
+  .preference-tag {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .tag-button:hover, 
+  .filter-tag:hover, 
+  .preference-tag:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.15);
+    color: rgba(255, 255, 255, 0.95);
+  }
+
+  .tag-button.active, 
+  .filter-tag.active, 
+  .preference-tag.active {
+    background-color: #ff6b6b;
+    color: white;
+    border-color: #ff6b6b;
+  }
+  
+  /* 通用深色模式标签样式 */
+  [class*="tag-"], [class*="filter-"], [class*="preference-"] {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+  }
+  
+  [class*="tag-"]:hover, [class*="filter-"]:hover, [class*="preference-"]:hover {
+    background-color: rgba(255, 255, 255, 0.12) !important;
+    border-color: rgba(255, 255, 255, 0.15) !important;
+  }
+  
+  [class*="tag-"].active, [class*="filter-"].active, [class*="preference-"].active {
+    background-color: #ff6b6b !important;
+    color: white !important;
+    border-color: #ff6b6b !important;
+  }
+}
+
+/* 针对创建食谱页面和定制页面的标签样式 */
+.taste-preference,
+.cooking-difficulty,
+.food-preference,
+.recipe-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 50px;
+  padding: 6px 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 14px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  background-color: var(--el-bg-color);
+  color: var(--el-text-color-primary);
+  border: 1px solid var(--el-border-color);
+}
+
+.taste-preference:hover,
+.cooking-difficulty:hover,
+.food-preference:hover,
+.recipe-tag:hover {
+  transform: translateY(-2px);
+  background-color: var(--el-color-primary-light-9);
+  border-color: var(--el-color-primary-light-5);
+  color: var(--el-color-primary);
+}
+
+.taste-preference.active,
+.cooking-difficulty.active,
+.food-preference.active,
+.recipe-tag.active {
+  background-color: #ff6b6b;
+  color: white;
+  border-color: #ff6b6b;
+  box-shadow: 0 2px 6px rgba(255, 107, 107, 0.2);
+}
+
+html.dark {
+  /* 深色模式下特定的标签样式 */
+  .taste-preference,
+  .cooking-difficulty,
+  .food-preference,
+  .recipe-tag {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.85);
+  }
+  
+  .taste-preference:hover,
+  .cooking-difficulty:hover,
+  .food-preference:hover,
+  .recipe-tag:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.15);
+    color: rgba(255, 255, 255, 0.95);
+  }
+  
+  .taste-preference.active,
+  .cooking-difficulty.active,
+  .food-preference.active,
+  .recipe-tag.active {
+    background-color: #ff6b6b;
+    color: white;
+    border-color: #ff6b6b;
+  }
+}

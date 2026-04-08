@@ -1,0 +1,616 @@
+/**
+ * 弹幕样式文件
+ * 类似B站风格的弹幕效果
+ */
+
+/* 弹幕容器 */
+.danmaku-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 85%;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+  transition: opacity 0.3s ease;
+  will-change: contents;
+}
+
+/* 弹幕项 */
+.danmaku-item {
+  position: absolute;
+  white-space: nowrap;
+  will-change: transform, opacity;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Heiti SC", "WenQuanYi Micro Hei", sans-serif;
+  opacity: 0.9;
+  letter-spacing: 0.5px;
+  text-rendering: optimizeSpeed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+  transform-origin: center center;
+  -webkit-transform-origin: center center;
+  -moz-transform-origin: center center;
+  -ms-transform-origin: center center;
+}
+
+/* 滚动弹幕 - 增强兼容性 */
+.danmaku-scroll {
+  animation: danmaku-scroll linear;
+  -webkit-animation: danmaku-scroll linear;
+  -moz-animation: danmaku-scroll linear;
+  -o-animation: danmaku-scroll linear;
+  animation-fill-mode: forwards;
+  -webkit-animation-fill-mode: forwards;
+  -moz-animation-fill-mode: forwards;
+  -o-animation-fill-mode: forwards;
+  left: 100%;
+}
+
+/* 顶部弹幕 - 增强兼容性 */
+.danmaku-top {
+  animation: danmaku-fix 5s ease-in-out;
+  -webkit-animation: danmaku-fix 5s ease-in-out;
+  -moz-animation: danmaku-fix 5s ease-in-out;
+  -o-animation: danmaku-fix 5s ease-in-out;
+  animation-fill-mode: forwards;
+  -webkit-animation-fill-mode: forwards;
+  -moz-animation-fill-mode: forwards;
+  -o-animation-fill-mode: forwards;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  -webkit-transform: translateX(-50%);
+  -moz-transform: translateX(-50%);
+  -ms-transform: translateX(-50%);
+}
+
+/* 底部弹幕 - 增强兼容性 */
+.danmaku-bottom {
+  animation: danmaku-fix 5s ease-in-out;
+  -webkit-animation: danmaku-fix 5s ease-in-out;
+  -moz-animation: danmaku-fix 5s ease-in-out;
+  -o-animation: danmaku-fix 5s ease-in-out;
+  animation-fill-mode: forwards;
+  -webkit-animation-fill-mode: forwards;
+  -moz-animation-fill-mode: forwards;
+  -o-animation-fill-mode: forwards;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  -webkit-transform: translateX(-50%);
+  -moz-transform: translateX(-50%);
+  -ms-transform: translateX(-50%);
+}
+
+/* 弹幕动画 - 增强兼容性 */
+@keyframes danmaku-scroll {
+  from {
+    transform: translateX(0);
+    opacity: 0.9;
+  }
+  5% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  to {
+    transform: translateX(-200%);
+    opacity: 0.9;
+  }
+}
+
+/* 兼容Webkit浏览器 */
+@-webkit-keyframes danmaku-scroll {
+  from {
+    -webkit-transform: translateX(0);
+    opacity: 0.9;
+  }
+  5% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  to {
+    -webkit-transform: translateX(-200%);
+    opacity: 0.9;
+  }
+}
+
+@keyframes danmaku-fix {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.9);
+  }
+  10% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) scale(1.1);
+  }
+}
+
+/* 兼容Webkit浏览器 */
+@-webkit-keyframes danmaku-fix {
+  0% {
+    opacity: 0;
+    -webkit-transform: translateX(-50%) scale(0.9);
+  }
+  10% {
+    opacity: 1;
+    -webkit-transform: translateX(-50%) scale(1);
+  }
+  80% {
+    opacity: 1;
+    -webkit-transform: translateX(-50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    -webkit-transform: translateX(-50%) scale(1.1);
+  }
+}
+
+/* 弹幕输入区域 */
+.danmaku-input-area {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: var(--el-bg-color);
+  padding: 8px;
+  transition: all 0.3s ease;
+}
+
+.danmaku-input-area:hover {
+  background-color: var(--el-bg-color-overlay);
+}
+
+.danmaku-input-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.danmaku-position-wrapper {
+  min-width: 60px;
+}
+
+.danmaku-input-wrapper {
+  flex: 1;
+}
+
+.danmaku-controls-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* 位置选择器样式 */
+.danmaku-position-selector {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  padding: 5px 8px;
+  border-radius: 4px;
+  color: var(--bilibili-pink, #FB7299);
+  background-color: rgba(251, 114, 153, 0.1);
+  transition: all 0.2s ease;
+}
+
+.danmaku-position-selector:hover {
+  background-color: rgba(251, 114, 153, 0.2);
+}
+
+/* 弹幕输入增强样式 */
+.danmaku-input {
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.danmaku-input:focus-within {
+  box-shadow: 0 0 0 2px rgba(251, 114, 153, 0.2);
+}
+
+.danmaku-input-icon {
+  color: var(--bilibili-pink, #FB7299);
+  font-size: 16px;
+}
+
+.danmaku-char-count {
+  font-size: 12px;
+  color: #999;
+  transition: color 0.3s ease;
+}
+
+.char-count-warning {
+  color: #ff9900;
+}
+
+/* 颜色选择器样式 */
+.color-preview {
+  width: 60px;
+  height: 32px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.color-text {
+  color: #fff;
+  text-shadow: 0 0 2px rgba(0, 0, 0, 0.8);
+  font-size: 14px;
+}
+
+.color-preview:hover {
+  transform: scale(1.05);
+}
+
+.color-picker-container {
+  padding: 10px;
+}
+
+.color-presets {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.color-preset-item {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.color-preset-item:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+}
+
+.color-preset-item.active {
+  box-shadow: 0 0 0 2px var(--bilibili-pink, #FB7299);
+}
+
+/* 发送按钮样式 */
+.send-danmaku-btn {
+  background-color: var(--bilibili-pink, #FB7299);
+  border-color: var(--bilibili-pink, #FB7299);
+  transition: all 0.3s ease;
+}
+
+.send-danmaku-btn:hover {
+  background-color: #ff85a2;
+  border-color: #ff85a2;
+  transform: translateY(-1px);
+}
+
+/* 位置选择下拉菜单样式 */
+.position-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.position-icon {
+  font-size: 16px;
+}
+
+/* 弹幕设置对话框样式 */
+.danmaku-settings-dialog .el-dialog__header {
+  border-bottom: 1px solid #eee;
+  padding-bottom: 15px;
+}
+
+.danmaku-settings-dialog .el-dialog__title {
+  font-weight: bold;
+  color: var(--bilibili-pink, #FB7299);
+}
+
+.danmaku-settings {
+  padding: 10px 0;
+}
+
+.setting-header {
+  margin: 15px 0 10px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.setting-title {
+  font-weight: bold;
+  font-size: 16px;
+  color: #333;
+  position: relative;
+  padding-left: 10px;
+}
+
+.setting-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 16px;
+  background-color: var(--bilibili-pink, #FB7299);
+  border-radius: 3px;
+}
+
+.setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 12px 0;
+  padding: 0 5px;
+}
+
+.setting-label {
+  font-size: 14px;
+  color: #666;
+}
+
+.slider-with-value {
+  display: flex;
+  align-items: center;
+  width: 200px;
+}
+
+.slider-with-value .el-slider {
+  margin-right: 10px;
+  width: 150px;
+}
+
+.slider-value {
+  min-width: 40px;
+  text-align: right;
+  font-size: 14px;
+  color: #666;
+}
+
+.density-display {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.density-bar-settings {
+  width: 150px;
+  height: 8px;
+  background-color: rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.density-progress {
+  height: 100%;
+  background-color: var(--bilibili-pink, #FB7299);
+  transition: width 0.3s ease;
+}
+
+.density-value {
+  font-size: 14px;
+  color: #666;
+  min-width: 40px;
+}
+
+.setting-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #f0f0f0;
+}
+
+/* 弹幕密度指示器 */
+.danmaku-density-indicator {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+
+.danmaku-density-indicator:hover {
+  opacity: 1;
+}
+
+.density-bar {
+  width: 50px;
+  height: 4px;
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.density-fill {
+  height: 100%;
+  background-color: var(--bilibili-pink, #FB7299);
+  transition: width 0.3s ease;
+}
+
+/* 移动端适配 - 增强版 */
+@media (max-width: 768px) {
+  /* 弹幕容器适配 */
+  .danmaku-container {
+    height: 80%; /* 移动端稍微减小弹幕区域高度 */
+  }
+
+  /* 弹幕字体适配 */
+  .danmaku-item {
+    font-size: 14px !important; /* 移动端默认字体稍小 */
+  }
+
+  /* 弹幕轨道适配 */
+  .danmaku-scroll {
+    animation-duration: 8s !important; /* 移动端弹幕速度稍慢 */
+    -webkit-animation-duration: 8s !important;
+    -moz-animation-duration: 8s !important;
+    -o-animation-duration: 8s !important;
+  }
+
+  /* 弹幕输入区域适配 */
+  .danmaku-input-container {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .danmaku-position-wrapper {
+    width: 100%;
+  }
+
+  .danmaku-position-selector {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .danmaku-controls-wrapper {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .color-preview {
+    width: 50px;
+    height: 30px;
+  }
+
+  .send-danmaku-btn {
+    flex: 1;
+    height: 36px;
+    font-size: 14px;
+  }
+
+  /* 弹幕设置对话框适配 */
+  .danmaku-settings-dialog {
+    width: 90% !important;
+    max-width: 350px !important;
+  }
+
+  .setting-item {
+    margin: 10px 0;
+  }
+
+  .slider-with-value {
+    width: 150px;
+  }
+
+  .slider-with-value .el-slider {
+    width: 100px;
+  }
+
+  /* 弹幕密度指示器适配 */
+  .danmaku-density-indicator {
+    font-size: 10px;
+    padding: 2px 5px;
+  }
+
+  .density-bar {
+    width: 40px;
+  }
+}
+
+/* 小屏幕手机适配 */
+@media (max-width: 480px) {
+  /* 弹幕容器进一步适配 */
+  .danmaku-container {
+    height: 75%; /* 更小屏幕进一步减小弹幕区域高度 */
+  }
+
+  /* 弹幕字体进一步适配 */
+  .danmaku-item {
+    font-size: 12px !important; /* 更小屏幕字体更小 */
+  }
+
+  /* 弹幕设置进一步适配 */
+  .setting-header {
+    margin: 10px 0 5px;
+  }
+
+  .setting-title {
+    font-size: 14px;
+  }
+
+  .setting-label {
+    font-size: 12px;
+  }
+
+  /* 弹幕输入区域进一步适配 */
+  .danmaku-input-area {
+    padding: 5px;
+  }
+
+  .danmaku-input-container {
+    gap: 5px;
+  }
+
+  .color-preview {
+    width: 40px;
+    height: 28px;
+  }
+
+  .color-text {
+    font-size: 12px;
+  }
+
+  .send-danmaku-btn {
+    height: 32px;
+    font-size: 12px;
+    padding: 0 10px;
+  }
+}
+
+/* 深色模式适配 */
+.dark .danmaku-settings-dialog .el-dialog__header {
+  border-bottom-color: #333;
+}
+
+.dark .setting-header {
+  border-bottom-color: #333;
+}
+
+.dark .setting-title {
+  color: #eee;
+}
+
+.dark .setting-label {
+  color: #bbb;
+}
+
+.dark .slider-value {
+  color: #bbb;
+}
+
+.dark .density-value {
+  color: #bbb;
+}
+
+.dark .setting-actions {
+  border-top-color: #333;
+}

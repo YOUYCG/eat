@@ -1,0 +1,37 @@
+/* Video.js 自定义主题 */
+.vjs-theme-city {
+  --vjs-theme-city--primary: var(--el-color-primary);
+  --vjs-theme-city--secondary: #fff;
+}
+
+.vjs-theme-city .vjs-big-play-button {
+  background-color: var(--vjs-theme-city--primary);
+  border-radius: 50%;
+  width: 66px;
+  height: 66px;
+}
+
+.vjs-theme-city .vjs-control-bar {
+  background-color: rgba(0, 0, 0, 0.7);
+  border-radius: 0 0 8px 8px;
+}
+
+.vjs-theme-city .vjs-play-progress {
+  background-color: var(--vjs-theme-city--primary);
+}
+
+.vjs-theme-city .vjs-slider-bar {
+  background-color: var(--vjs-theme-city--primary);
+}
+
+.vjs-theme-city .vjs-volume-level {
+  background-color: var(--vjs-theme-city--primary);
+}
+
+.vjs-theme-city .vjs-load-progress {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.vjs-theme-city .vjs-poster {
+  background-size: cover;
+}

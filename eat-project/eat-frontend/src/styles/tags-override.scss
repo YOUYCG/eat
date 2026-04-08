@@ -1,0 +1,147 @@
+/* 通用标签覆盖样式 */
+/* 这个文件专门用于覆盖项目中所有类似标签按钮的样式 */
+
+/* 通用标签选择器，尽可能广泛匹配所有标签类元素 */
+div[class*="tag"], 
+span[class*="tag"],
+div[class*="filter"], 
+span[class*="filter"],
+div[class*="preference"], 
+span[class*="preference"],
+.tag, 
+.filter, 
+.preference,
+button, 
+.el-button,
+/* 特定UI组件的标签样式 */
+.taste-tag,
+.filter-option,
+.preference-option,
+.category-tag,
+.difficulty-tag,
+.cuisine-tag,
+/* 覆盖Element Plus相关样式 */
+.el-tag,
+.el-select-dropdown__item,
+.el-radio-button__inner,
+.el-checkbox-button__inner {
+  border-radius: 50px; /* 保持一致的圆角 */
+  transition: all 0.2s ease;
+}
+
+/* 深色模式下的样式覆盖 */
+html.dark {
+  /* 非激活状态的标签 */
+  div[class*="tag"]:not(.active):not(.el-tag--dark), 
+  span[class*="tag"]:not(.active):not(.el-tag--dark),
+  div[class*="filter"]:not(.active):not(.el-tag--dark), 
+  span[class*="filter"]:not(.active):not(.el-tag--dark),
+  div[class*="preference"]:not(.active):not(.el-tag--dark), 
+  span[class*="preference"]:not(.active):not(.el-tag--dark),
+  .tag:not(.active):not(.el-tag--dark), 
+  .filter:not(.active):not(.el-tag--dark), 
+  .preference:not(.active):not(.el-tag--dark),
+  button:not(.el-button--primary):not(.el-button--success):not(.el-button--warning):not(.el-button--danger):not(.el-button--info),
+  .el-button:not(.el-button--primary):not(.el-button--success):not(.el-button--warning):not(.el-button--danger):not(.el-button--info),
+  .taste-tag:not(.active),
+  .filter-option:not(.active),
+  .preference-option:not(.active),
+  .category-tag:not(.active),
+  .difficulty-tag:not(.active),
+  .cuisine-tag:not(.active),
+  .el-tag:not(.el-tag--dark),
+  .el-radio-button__inner:not(.is-active),
+  .el-checkbox-button__inner:not(.is-checked) {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+    box-shadow: none !important;
+  }
+
+  /* 悬停状态 */
+  div[class*="tag"]:not(.active):hover, 
+  span[class*="tag"]:not(.active):hover,
+  div[class*="filter"]:not(.active):hover, 
+  span[class*="filter"]:not(.active):hover,
+  div[class*="preference"]:not(.active):hover, 
+  span[class*="preference"]:not(.active):hover,
+  .tag:not(.active):hover, 
+  .filter:not(.active):hover, 
+  .preference:not(.active):hover,
+  button:not(.el-button--primary):not(.el-button--success):not(.el-button--warning):not(.el-button--danger):not(.el-button--info):hover,
+  .el-button:not(.el-button--primary):not(.el-button--success):not(.el-button--warning):not(.el-button--danger):not(.el-button--info):hover,
+  .taste-tag:not(.active):hover,
+  .filter-option:not(.active):hover,
+  .preference-option:not(.active):hover,
+  .category-tag:not(.active):hover,
+  .difficulty-tag:not(.active):hover,
+  .cuisine-tag:not(.active):hover,
+  .el-tag:not(.el-tag--dark):hover,
+  .el-radio-button__inner:not(.is-active):hover,
+  .el-checkbox-button__inner:not(.is-checked):hover {
+    background-color: rgba(255, 255, 255, 0.12) !important;
+    border-color: rgba(255, 255, 255, 0.15) !important;
+    color: rgba(255, 255, 255, 0.95) !important;
+  }
+
+  /* 特别针对图片中显示的标签按钮 */
+  .el-radio-group,
+  .el-checkbox-group,
+  .options-group,
+  .filter-group {
+    > div,
+    > button,
+    > span,
+    > label {
+      background-color: rgba(255, 255, 255, 0.08) !important;
+      border-color: rgba(255, 255, 255, 0.12) !important;
+      color: rgba(255, 255, 255, 0.85) !important;
+      border-radius: 50px;
+      
+      &:hover {
+        background-color: rgba(255, 255, 255, 0.12) !important;
+        border-color: rgba(255, 255, 255, 0.15) !important;
+        color: rgba(255, 255, 255, 0.95) !important;
+      }
+      
+      &.active {
+        background-color: #ff6b6b !important;
+        color: white !important;
+        border-color: #ff6b6b !important;
+      }
+    }
+  }
+}
+
+/* 浅色模式下的样式 */
+[class*="tag"], 
+[class*="filter"], 
+[class*="preference"],
+.tag, 
+.filter, 
+.preference,
+.taste-tag,
+.filter-option,
+.preference-option,
+.category-tag,
+.difficulty-tag,
+.cuisine-tag {
+  background-color: var(--el-bg-color, #fff) !important;
+  border: 1px solid var(--el-border-color, #dcdfe6) !important;
+  color: var(--el-text-color-primary, #303133) !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  border-radius: 50px;
+  
+  &:hover {
+    background-color: var(--el-color-primary-light-9, #ecf5ff) !important;
+    border-color: var(--el-color-primary-light-5, #a0cfff) !important;
+    color: var(--el-color-primary, #409eff) !important;
+  }
+  
+  &.active {
+    background-color: #ff6b6b !important;
+    color: white !important;
+    border-color: #ff6b6b !important;
+    box-shadow: 0 2px 6px rgba(255, 107, 107, 0.2);
+  }
+} 
