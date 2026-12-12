@@ -7,7 +7,7 @@
 SERVER_IP="115.175.42.188"
 SERVER_PORT="22"
 SERVER_USER="root"
-SERVER_PASSWORD="011117@you"  # 如果使用SSH密钥认证，可以留空
+SERVER_PASSWORD="${SERVER_PASSWORD:-}"
 
 # 宝塔面板信息
 BT_PANEL_PATH="/www/server/panel"  # 宝塔面板安装路径
@@ -31,7 +31,7 @@ USE_SSL="false"  # 是否使用SSL，true或false
 # 数据库配置
 # =============================================
 # MongoDB Atlas连接信息
-MONGODB_URI="mongodb+srv://youycgchenguang:YC5NkpbTaDm2usZJ@food.uqimqry.mongodb.net/eat-app"
+MONGODB_URI="${MONGODB_URI:?Set MONGODB_URI before deploying}"
 INIT_DATABASE="true"  # 是否初始化数据库，true或false
 
 # =============================================
@@ -41,7 +41,7 @@ INIT_DATABASE="true"  # 是否初始化数据库，true或false
 BACKEND_PORT="5001"
 
 # JWT配置
-JWT_SECRET="eat_app_jwt_secret_key_2025_05_08_secure_random_string
+JWT_SECRET="${JWT_SECRET:?Set JWT_SECRET before deploying}"
 "
 JWT_EXPIRE="30d"
 

@@ -7,14 +7,14 @@ const bcrypt = require('bcryptjs');
 const adminData = {
   username: 'admin',
   email: 'admin@example.com',
-  password: 'admin123456',
+  password: require('../config/environment').required('ADMIN_PASSWORD'),
   role: 'admin',
   adminRole: 'superadmin',
   status: 'active'
 };
 
 // MongoDB连接字符串
-const MONGODB_URI = 'mongodb+srv://youycgchenguang:YC5NkpbTaDm2usZJ@food.uqimqry.mongodb.net/eat-app';
+const MONGODB_URI = require('../config/environment').required('MONGODB_URI');
 
 console.log('正在连接到MongoDB...');
 

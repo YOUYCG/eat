@@ -7,7 +7,7 @@
   "private": true,
   "repository": {
     "type": "git",
-    "url": "https://github.com/yourusername/eat-project.git"
+    "url": "https://github.com/YOUYCG/eat.git"
   },
   "scripts": {
     "install:all": "npm run install:backend && npm run install:frontend",

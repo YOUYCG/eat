@@ -90,8 +90,8 @@
 
 1. 克隆仓库
 ```bash
-git clone https://github.com/yourusername/eat-project.git
-cd eat-project
+git clone https://github.com/YOUYCG/eat.git
+cd eat/eat-project
 ```
 
 2. 安装后端依赖
@@ -102,7 +102,7 @@ npm install
 
 3. 配置后端环境变量
    - 复制`.env.example`文件为`.env`
-   - 编辑`.env`文件，填入MongoDB连接字符串和JWT密钥
+   - 编辑`.env`文件，填写 `MONGODB_URI` 和独立生成的 `JWT_SECRET`。也可以由部署平台注入这两项，缺失时后端会停止启动。请勿将真实值提交到仓库。
 
 4. 初始化数据库
 ```bash
@@ -135,6 +135,8 @@ http://localhost:8080
 ```
 
 ### 生产环境部署
+
+部署脚本从运行环境读取 `MONGODB_URI`、`JWT_SECRET` 和可选的 `SERVER_PASSWORD`。使用 `scripts/createAdminSimple.js` 时另需 `ADMIN_PASSWORD`。如曾使用旧配置，请先轮换数据库密码、服务器密码和 JWT 签名密钥，再重新部署。更换签名密钥会让旧会话失效。
 
 1. 构建前端
 ```bash

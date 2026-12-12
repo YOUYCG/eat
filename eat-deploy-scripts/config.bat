@@ -6,7 +6,7 @@
 set SERVER_IP=115.175.42.188
 set SERVER_PORT=22
 set SERVER_USER=root
-set SERVER_PASSWORD=011117@you
+rem Set SERVER_PASSWORD in the deployment environment.
 
 :: 宝塔面板信息
 set BT_PANEL_PATH=/www/server/panel
@@ -30,7 +30,7 @@ set USE_SSL=false
 :: 数据库配置
 :: =============================================
 :: MongoDB Atlas连接信息
-set MONGODB_URI=mongodb+srv://youycgchenguang:YC5NkpbTaDm2usZJ@food.uqimqry.mongodb.net/eat-app
+rem Set MONGODB_URI in the deployment environment.
 set INIT_DATABASE=true
 
 :: =============================================
@@ -40,7 +40,7 @@ set INIT_DATABASE=true
 set BACKEND_PORT=5001
 
 :: JWT配置
-set JWT_SECRET=eat_app_jwt_secret_key_2025_05_08_secure_random_string
+rem Set JWT_SECRET in the deployment environment.
 set JWT_EXPIRE=30d
 
 :: 上传文件配置

@@ -19,9 +19,6 @@ console.log('尝试加载.env文件:', envPath);
 const result = dotenv.config({ path: envPath });
 if (result.error) {
   console.error('加载.env文件失败:', result.error);
-  // 设置默认的JWT_SECRET
-  process.env.JWT_SECRET = 'eat_app_jwt_secret_key_2025_05_08_secure_random_string';
-  console.log('使用默认的JWT_SECRET');
 } else {
   console.log('成功加载.env文件');
 }
@@ -37,7 +34,7 @@ if (args.length !== 3) {
 const [username, email, password] = args;
 
 // MongoDB连接字符串
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/eat-app';
+const MONGODB_URI = require('../config/environment').required('MONGODB_URI');
 
 // 连接到MongoDB
 mongoose.connect(MONGODB_URI, {

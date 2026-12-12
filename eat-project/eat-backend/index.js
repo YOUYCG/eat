@@ -1,6 +1,8 @@
 const express = require('express');
 const cors = require('cors');
-const dotenv = require('dotenv');
+const { required } = require('./config/environment');
+const MONGODB_URI = required('MONGODB_URI');
+required('JWT_SECRET');
 const mongoose = require('mongoose');
 const path = require('path');
 const Recipe = require('./models/Recipe');
@@ -8,40 +10,19 @@ const seedDatabase = require('./seeds/seedDB');
 const fs = require('fs');
 const mime = require('mime-types');
 
-// 加载环境变量
-const envPath = path.resolve(__dirname, '.env');
-console.log('尝试加载.env文件:', envPath);
-const result = dotenv.config({ path: envPath });
-if (result.error) {
-  console.error('加载.env文件失败:', result.error);
-  // 设置默认的JWT_SECRET
-  process.env.JWT_SECRET = 'eat_app_jwt_secret_key_2025_05_08_secure_random_string';
-  console.log('使用默认的JWT_SECRET');
-} else {
-  console.log('成功加载.env文件');
-}
-
-console.log('环境变量: PORT =', process.env.PORT);
-console.log('环境变量: MONGODB_URI 已配置 =', !!process.env.MONGODB_URI);
-console.log('环境变量: JWT_SECRET 已配置 =', !!process.env.JWT_SECRET);
-console.log('环境变量: AUTO_SEED =', process.env.AUTO_SEED);
-
 // 创建Express应用
 const app = express();
 
 // 请求日志中间件
 app.use((req, res, next) => {
   const start = Date.now();
-  console.log(`[${new Date().toISOString()}] ${req.method} ${req.url}`);
+  console.log(`[${new Date().toISOString()}] ${req.method} ${req.path}`);
 
-  if (Object.keys(req.query).length > 0) {
-    console.log('查询参数:', req.query);
-  }
 
   // 捕获响应完成事件
   res.on('finish', () => {
     const duration = Date.now() - start;
-    console.log(`[${new Date().toISOString()}] ${req.method} ${req.url} ${res.statusCode} - ${duration}ms`);
+    console.log(`[${new Date().toISOString()}] ${req.method} ${req.path} ${res.statusCode} - ${duration}ms`);
   });
 
   next();
@@ -133,7 +114,7 @@ if (!fs.existsSync(avatarsUploadsPath)) {
 
 // 添加请求日志中间件
 app.use((req, res, next) => {
-  console.log(`[${new Date().toISOString()}] ${req.method} ${req.url}`);
+  console.log(`[${new Date().toISOString()}] ${req.method} ${req.path}`);
   next();
 });
 
@@ -146,7 +127,7 @@ app.use('/uploads', (req, res, next) => {
   // 如果是posts下的图片文件，添加更详细的日志
   if (req.url.startsWith('/posts/') && (req.url.endsWith('.jpg') || req.url.endsWith('.png') || req.url.endsWith('.jpeg') || req.url.endsWith('.gif'))) {
     console.log(`[帖子图片访问] 文件路径: ${fullPath}`);
-    console.log(`[帖子图片访问] URL: ${req.url}`);
+    console.log(`[帖子图片访问] URL: ${req.path}`);
     console.log(`[帖子图片访问] 完整URL: ${req.protocol}://${req.get('host')}${req.originalUrl}`);
 
     // 如果文件不存在，尝试在posts目录下查找类似文件名
@@ -474,7 +455,7 @@ app.use('/uploads', (req, res, next) => {
 // 使用express.Router()创建一个新的路由器，避免使用path-to-regexp
 const postRedirectRouter = express.Router();
 postRedirectRouter.get('/*', (req, res) => {
-  console.log(`[${new Date().toISOString()}] 检测到post文件请求:`, req.url);
+  console.log(`[${new Date().toISOString()}] 检测到post文件请求:`, req.path);
 
   // 提取文件名
   const fileName = req.url.split('/').pop();
@@ -604,8 +585,7 @@ app.use('/uploads', (err, req, res, next) => {
   next(err);
 });
 
-// MongoDB Atlas连接字符串
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb+srv://youycgchenguang:YC5NkpbTaDm2usZJ@food.uqimqry.mongodb.net/eat-app';
+
 
 // 连接到MongoDB并检查数据
 const connectAndSeedDB = async () => {
@@ -628,8 +608,6 @@ const connectAndSeedDB = async () => {
   while (retryCount < maxRetries && !connected) {
     try {
       // 连接到MongoDB
-      console.log(`正在连接到MongoDB (尝试 ${retryCount + 1}/${maxRetries}):`, MONGODB_URI);
-
       await mongoose.connect(MONGODB_URI, mongooseOptions);
       console.log('MongoDB连接成功');
       connected = true;
@@ -914,7 +892,7 @@ app.get('/api/test-static', (req, res) => {
 
 // 404处理中间件
 app.use((req, res, next) => {
-  console.log(`[404] 未找到路由: ${req.method} ${req.url}`);
+  console.log(`[404] 未找到路由: ${req.method} ${req.path}`);
   res.status(404).json({
     status: 'error',
     message: '未找到请求的资源'

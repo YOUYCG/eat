@@ -10,7 +10,7 @@
 set SERVER_IP=115.175.42.188
 set SERVER_PORT=22
 set SERVER_USER=root
-set SERVER_PASSWORD=011117@you
+rem Set SERVER_PASSWORD in the deployment environment.
 
 :: =============================================
 :: 项目路径配置

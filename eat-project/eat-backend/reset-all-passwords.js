@@ -5,9 +5,7 @@ const bcrypt = require('bcrypt');
 // 连接数据库
 console.log('正在连接到MongoDB...');
 // 使用正确的连接字符串
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb+srv://youycgchenguang:YC5NkpbTaDm2usZJ@food.uqimqry.mongodb.net/eat-app';
-console.log('使用的MongoDB连接字符串:', MONGODB_URI);
-
+const MONGODB_URI = require('./config/environment').required('MONGODB_URI');
 mongoose.connect(MONGODB_URI, {
   useNewUrlParser: true,
   useUnifiedTopology: true

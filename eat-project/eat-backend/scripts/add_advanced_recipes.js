@@ -8,7 +8,7 @@ const envPath = path.resolve(__dirname, '../.env');
 dotenv.config({ path: envPath });
 
 // MongoDB连接字符串
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb+srv://youycgchenguang:YC5NkpbTaDm2usZJ@food.uqimqry.mongodb.net/eat-app';
+const MONGODB_URI = require('../config/environment').required('MONGODB_URI');
 
 // 连接到MongoDB
 const connectToDB = async () => {
